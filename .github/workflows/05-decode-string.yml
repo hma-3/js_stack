@@ -1,0 +1,25 @@
+name: Task 5 - Decode string
+
+on:
+  push:
+    paths:
+      - 'src/05-decode-string.js'
+      - 'tests/05-decode-string.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/05-decode-string.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/05-decode-string.test.js
