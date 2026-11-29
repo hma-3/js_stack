@@ -1,0 +1,25 @@
+name: Task 7 - Longest valid parentheses
+
+on:
+  push:
+    paths:
+      - 'src/07-longest-valid-parentheses.js'
+      - 'tests/07-longest-valid-parentheses.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/07-longest-valid-parentheses.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/07-longest-valid-parentheses.test.js
