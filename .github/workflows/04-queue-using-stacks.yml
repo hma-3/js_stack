@@ -1,0 +1,26 @@
+name: Task 4 - Queue using stacks
+
+on:
+  push:
+    paths:
+      - 'src/04-queue-using-stacks.js'
+      - 'tests/04-queue-using-stacks.test.js'
+      - 'src/utils/run-operations.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/04-queue-using-stacks.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/04-queue-using-stacks.test.js
