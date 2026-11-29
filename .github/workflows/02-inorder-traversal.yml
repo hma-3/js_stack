@@ -1,0 +1,26 @@
+name: Task 2 - Binary tree inorder traversal
+
+on:
+  push:
+    paths:
+      - 'src/02-inorder-traversal.js'
+      - 'tests/02-inorder-traversal.test.js'
+      - 'src/utils/tree-node.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/02-inorder-traversal.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/02-inorder-traversal.test.js
