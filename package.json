@@ -1,0 +1,14 @@
+{
+  "name": "js_stack",
+  "version": "1.0.0",
+  "description": "Stack tasks solved in JavaScript.",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "author": "Mariia Hula",
+  "type": "commonjs",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

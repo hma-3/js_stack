@@ -1,0 +1,25 @@
+name: Task 1 - Valid parentheses
+
+on:
+  push:
+    paths:
+      - 'src/01-valid-parentheses.js'
+      - 'tests/01-valid-parentheses.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/01-valid-parentheses.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/01-valid-parentheses.test.js
